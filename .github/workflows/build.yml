@@ -1,0 +1,25 @@
+name: Build iPadSpoof Dylib
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Theos
+        run: |
+          git clone --recursive https://github.com $HOME/theos
+          curl -LO https://github.com
+          unzip master.zip
+          mv sdks-master/*.sdk $HOME/theos/sdks/
+      - name: Compile Dylib
+        run: |
+          export THEOS=$HOME/theos
+          make package
+          mkdir -p output
+          cp .theos/obj/debug/iPadSpoof.dylib output/ || cp .theos/obj/iPadSpoof.dylib output/
+      - name: Upload Dylib
+        uses: actions/upload-artifact@v4
+        with:
+          name: iPadSpoof-dylib
+          path: output/iPadSpoof.dylib
