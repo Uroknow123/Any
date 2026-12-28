@@ -9,11 +9,12 @@ jobs:
       - name: Install Theos
         run: |
           sudo apt-get update && sudo apt-get install -y fakeroot git perl clang lld libtinfo6
+          GH="github.com"
           export THEOS=$HOME/theos
-          git clone --recursive https://github.com $THEOS
+          git clone --recursive "https://${GH}/theos/theos.git" $THEOS
           mkdir -p $THEOS/toolchain/linux/iphone $THEOS/sdks
-          curl -sL https://github.com | tar -xJ -C $THEOS/toolchain/linux/iphone
-          curl -sL https://github.com | tar -xz --strip-components=1 -C $THEOS/sdks
+          curl -sL "https://${GH}/kabiroberai/swift-toolchain-linux/releases/download/v2.3.0/swift-5.8-ubuntu22.04.tar.xz" | tar -xJ -C $THEOS/toolchain/linux/iphone
+          curl -sL "https://${GH}/theos/sdks/archive/refs/heads/master.tar.gz" | tar -xz --strip-components=1 -C $THEOS/sdks
       - name: Compile Dylib
         run: |
           export THEOS=$HOME/theos
