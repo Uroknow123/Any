@@ -6,12 +6,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build with Theos
-        uses: theos/action-theos@v1
+      - name: Setup Theos
+        uses: Randomblock1/theos-action@v1
         with:
-          args: make package
-      - name: Prepare Output
+          theos-dir: theos
+      - name: Compile Dylib
         run: |
+          export THEOS=$PWD/theos
+          make package
           mkdir -p output
           cp .theos/obj/debug/iPadSpoof.dylib output/ || cp .theos/obj/iPadSpoof.dylib output/
       - name: Upload Dylib
