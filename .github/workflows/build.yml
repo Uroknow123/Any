@@ -3,18 +3,13 @@ on: [push, workflow_dispatch]
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/theos/theos:latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Theos
-        run: |
-          HOST="github.com"
-          git clone --recursive "https://${HOST}/theos/theos.git" $HOME/theos
-          mkdir -p $HOME/theos/sdks
-          cp -R "$(xcrun --sdk iphoneos --show-sdk-path)" $HOME/theos/sdks/
       - name: Compile Dylib
         run: |
-          export THEOS=$HOME/theos
           make package
           mkdir -p output
           cp .theos/obj/debug/iPadSpoof.dylib output/ || cp .theos/obj/iPadSpoof.dylib output/
@@ -23,3 +18,4 @@ jobs:
         with:
           name: iPadSpoof-dylib
           path: output/iPadSpoof.dylib
+
