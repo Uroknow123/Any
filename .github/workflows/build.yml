@@ -4,13 +4,14 @@ on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/theos/theos:latest
     steps:
       - uses: actions/checkout@v4
-      - name: Compile Dylib
+      - name: Build with Theos
+        uses: theos/action-theos@v1
+        with:
+          args: make package
+      - name: Prepare Output
         run: |
-          make package
           mkdir -p output
           cp .theos/obj/debug/iPadSpoof.dylib output/ || cp .theos/obj/iPadSpoof.dylib output/
       - name: Upload Dylib
@@ -18,4 +19,3 @@ jobs:
         with:
           name: iPadSpoof-dylib
           path: output/iPadSpoof.dylib
-
